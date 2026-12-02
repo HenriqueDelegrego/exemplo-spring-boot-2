@@ -32,6 +32,8 @@ public class FuncionarioResponseDto {
 
 	private BigDecimal salario;
 
+	private String urlImagem;
+
 	private FuncionarioRole role;
 
 	private EnderecoResponseDto endereco;

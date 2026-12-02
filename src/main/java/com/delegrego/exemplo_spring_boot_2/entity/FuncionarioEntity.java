@@ -60,9 +60,12 @@ public class FuncionarioEntity {
 	@Column(name = "salario", precision = 10, scale = 2)
 	private BigDecimal salario;
 
+	@Column(name = "url_imagem", columnDefinition = "TEXT", nullable = false)
+	private String urlImagem;
+
 	@Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private FuncionarioRole role;
+	@Column(nullable = false)
+	private FuncionarioRole role;
 
 	// Indica que o campo abaixo é um objeto incorporado
 	@Embedded

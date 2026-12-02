@@ -68,6 +68,7 @@ public class FuncionarioService {
 		funcionarioEntity.setSenha(funcionarioDto.getSenha());
 		funcionarioEntity.setDataNascimento(funcionarioDto.getDataNascimento());
 		funcionarioEntity.setSalario(funcionarioDto.getSalario());
+		funcionarioEntity.setUrlImagem(funcionarioDto.getUrlImagem());
 		funcionarioEntity.setRole(funcionarioDto.getRole());
 
 		funcionarioEntity.setEndereco(new EnderecoEntity());
@@ -98,25 +99,10 @@ public class FuncionarioService {
 
 				funcionarioDto.setId(f.getIdFuncionario());
 				funcionarioDto.setNome(f.getNome());
-				funcionarioDto.setCpf(f.getCpf());
 				funcionarioDto.setEmail(f.getEmail());
-				funcionarioDto.setDataNascimento(f.getDataNascimento());
-				funcionarioDto.setSalario(f.getSalario());
+				funcionarioDto.setUrlImagem(f.getUrlImagem());
 				funcionarioDto.setRole(f.getRole().toString());
-
-				funcionarioDto.setEndereco(new EnderecoResponseDto());
-				funcionarioDto.getEndereco().setEstado(f.getEndereco().getEstado());
-				funcionarioDto.getEndereco().setCidade(f.getEndereco().getCidade());
-				funcionarioDto.getEndereco().setBairro(f.getEndereco().getBairro());
-				funcionarioDto.getEndereco().setLogradouro(f.getEndereco().getLogradouro());
-				funcionarioDto.getEndereco().setNumero(f.getEndereco().getNumero());
-				funcionarioDto.getEndereco().setCep(f.getEndereco().getCep());
-
 				funcionarioDto.setDepartamento(f.getDepartamento().getNmDepartamento());
-
-				if (f.getCriadoPor() != null) {
-					funcionarioDto.setCriadoPor(f.getCriadoPor().getNome());
-				}
 
 				listaFuncionarioDto.add(funcionarioDto);
 			}
@@ -135,25 +121,10 @@ public class FuncionarioService {
 
 			funcionarioDto.setId(f.getIdFuncionario());
 			funcionarioDto.setNome(f.getNome());
-			funcionarioDto.setCpf(f.getCpf());
 			funcionarioDto.setEmail(f.getEmail());
-			funcionarioDto.setDataNascimento(f.getDataNascimento());
-			funcionarioDto.setSalario(f.getSalario());
+			funcionarioDto.setUrlImagem(f.getUrlImagem());
 			funcionarioDto.setRole(f.getRole().toString());
-
-			funcionarioDto.setEndereco(new EnderecoResponseDto());
-			funcionarioDto.getEndereco().setEstado(f.getEndereco().getEstado());
-			funcionarioDto.getEndereco().setCidade(f.getEndereco().getCidade());
-			funcionarioDto.getEndereco().setBairro(f.getEndereco().getBairro());
-			funcionarioDto.getEndereco().setLogradouro(f.getEndereco().getLogradouro());
-			funcionarioDto.getEndereco().setNumero(f.getEndereco().getNumero());
-			funcionarioDto.getEndereco().setCep(f.getEndereco().getCep());
-
 			funcionarioDto.setDepartamento(f.getDepartamento().getNmDepartamento());
-
-			if (f.getCriadoPor() != null) {
-				funcionarioDto.setCriadoPor(f.getCriadoPor().getNome());
-			}
 
 			listaFuncionarioDto.add(funcionarioDto);
 		}
@@ -175,6 +146,7 @@ public class FuncionarioService {
 		funcionarioDto.setEmail(funcionarioEntity.getEmail());
 		funcionarioDto.setDataNascimento(funcionarioEntity.getDataNascimento());
 		funcionarioDto.setSalario(funcionarioEntity.getSalario());
+		funcionarioDto.setUrlImagem(funcionarioEntity.getUrlImagem());
 		funcionarioDto.setRole(funcionarioEntity.getRole());
 
 		funcionarioDto.setEndereco(new EnderecoResponseDto());
@@ -218,10 +190,10 @@ public class FuncionarioService {
 		funcionarioEntity.setEmail(funcionarioDto.getEmail());
 		funcionarioEntity.setDataNascimento(funcionarioDto.getDataNascimento());
 		funcionarioEntity.setSalario(funcionarioDto.getSalario());
+		funcionarioDto.setUrlImagem(funcionarioEntity.getUrlImagem());
 		funcionarioEntity.setRole(funcionarioDto.getRole());
 
 		funcionarioEntity.setEndereco(new EnderecoEntity());
-
 		funcionarioEntity.getEndereco().setEstado(funcionarioDto.getEndereco().getEstado());
 		funcionarioEntity.getEndereco().setCidade(funcionarioDto.getEndereco().getCidade());
 		funcionarioEntity.getEndereco().setBairro(funcionarioDto.getEndereco().getBairro());

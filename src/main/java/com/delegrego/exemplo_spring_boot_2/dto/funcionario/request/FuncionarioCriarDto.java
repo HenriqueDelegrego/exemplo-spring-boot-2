@@ -57,6 +57,9 @@ public class FuncionarioCriarDto {
 	@NotNull
 	private FuncionarioRole role;
 
+	@NotBlank
+	private String urlImagem;
+
 	@NotNull
 	@Valid
 	private EnderecoRequestDto endereco;

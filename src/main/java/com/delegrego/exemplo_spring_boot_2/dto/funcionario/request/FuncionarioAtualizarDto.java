@@ -50,6 +50,9 @@ public class FuncionarioAtualizarDto {
 	@PositiveOrZero
 	private BigDecimal salario;
 
+	@NotBlank
+	private String urlImagem;
+
 	@NotNull
 	private FuncionarioRole role;
 
