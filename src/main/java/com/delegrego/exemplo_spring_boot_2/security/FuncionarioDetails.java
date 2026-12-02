@@ -36,11 +36,9 @@ public class FuncionarioDetails implements UserDetails {
 		return funcionario.getNome();
 	}
 
-	/**
-	 * Verifica se o funcionário validado é um gerente
-	 * 
-	 * @return true se for gerente, false caso contrário
-	 */
+	public String getUrlImagem() {
+		return funcionario.getUrlImagem();
+	}
 
 	public Long getId() {
 		return funcionario.getIdFuncionario();

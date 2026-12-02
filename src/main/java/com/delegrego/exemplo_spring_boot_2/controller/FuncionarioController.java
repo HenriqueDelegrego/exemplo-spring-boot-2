@@ -42,7 +42,7 @@ public class FuncionarioController {
 	@GetMapping("/me")
 	public ResponseEntity<FuncionarioAutenticadoResponse> me(@AuthenticationPrincipal Jwt jwt) {
 		return ResponseEntity.ok(new FuncionarioAutenticadoResponse(jwt.getSubject(), jwt.getClaimAsString("name"),
-				jwt.getClaimAsString("roles")));
+				jwt.getClaimAsString("urlImagem"), jwt.getClaimAsString("roles")));
 	}
 
 	@PostMapping

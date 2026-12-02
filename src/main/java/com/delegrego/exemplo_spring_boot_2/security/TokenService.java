@@ -41,7 +41,8 @@ public class TokenService {
 
 		JwtClaimsSet claims = JwtClaimsSet.builder().issuer(issuer).issuedAt(now)
 				.expiresAt(now.plus(expirationMinutes, ChronoUnit.MINUTES)).subject(authentication.getName())
-				.claim("name", userDetails.getName()).claim("roles", roles).build();
+				.claim("name", userDetails.getName()).claim("urlImagem", userDetails.getUrlImagem())
+				.claim("roles", roles).build();
 
 		return jwtEncoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
 	}
