@@ -1,6 +1,5 @@
 package com.delegrego.exemplo_spring_boot_2.dto.funcionario.response;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
