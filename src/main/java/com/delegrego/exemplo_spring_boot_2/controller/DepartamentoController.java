@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.delegrego.exemplo_spring_boot_2.dto.departamento.request.DepartamentoRequestDto;
-import com.delegrego.exemplo_spring_boot_2.dto.departamento.response.DepartamentoResponseDto;
+import com.delegrego.exemplo_spring_boot_2.dto.departamento.response.DepartamentoListResponse;
 import com.delegrego.exemplo_spring_boot_2.entity.DepartamentoEntity;
 import com.delegrego.exemplo_spring_boot_2.service.DepartamentoService;
 
@@ -61,11 +61,11 @@ public class DepartamentoController {
 	 * de um termo de pesquisa.
 	 *
 	 * @param pesquisa termo utilizado para filtrar os departamentos; opcional
-	 * @return resposta HTTP com a lista de {@link DepartamentoResponseDto} e status
+	 * @return resposta HTTP com a lista de {@link DepartamentoListResponse} e status
 	 *         {@link HttpStatus#OK}
 	 */
 	@GetMapping
-	public ResponseEntity<List<DepartamentoResponseDto>> listarDepartamentos(
+	public ResponseEntity<List<DepartamentoListResponse>> listarDepartamentos(
 			@RequestParam(required = false) String pesquisa) {
 		return ResponseEntity.status(HttpStatus.OK).body(servico.listarDepartamentos(pesquisa));
 	}
@@ -77,7 +77,7 @@ public class DepartamentoController {
 	 * @return ResponseEntity com o departamento encontrado
 	 */
 	@GetMapping("/{id}")
-	public ResponseEntity<DepartamentoResponseDto> obterDepartamentoPorId(@PathVariable Long id) {
+	public ResponseEntity<DepartamentoListResponse> obterDepartamentoPorId(@PathVariable Long id) {
 		return ResponseEntity.status(HttpStatus.OK).body(servico.obterDepartamentoPorId(id));
 	}
 

@@ -8,7 +8,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import com.delegrego.exemplo_spring_boot_2.dto.departamento.request.DepartamentoRequestDto;
-import com.delegrego.exemplo_spring_boot_2.dto.departamento.response.DepartamentoResponseDto;
+import com.delegrego.exemplo_spring_boot_2.dto.departamento.response.DepartamentoListResponse;
 import com.delegrego.exemplo_spring_boot_2.entity.DepartamentoEntity;
 import com.delegrego.exemplo_spring_boot_2.exceptions.DepartamentoNaoEncontradoException;
 import com.delegrego.exemplo_spring_boot_2.exceptions.ExclusaoDeDepartamentoNaoPermitidaException;
@@ -45,15 +45,15 @@ public class DepartamentoService {
 	}
 
 	@PreAuthorize("hasAnyRole('FUNCIONARIO', 'GERENTE')")
-	public List<DepartamentoResponseDto> listarDepartamentos(String pesquisa) {
+	public List<DepartamentoListResponse> listarDepartamentos(String pesquisa) {
 
 		if (pesquisa == null) {
 			List<DepartamentoEntity> listaDepartamentoEntity = repo.findAll();
 
-			List<DepartamentoResponseDto> listaDepartamentoDto = new ArrayList<DepartamentoResponseDto>();
+			List<DepartamentoListResponse> listaDepartamentoDto = new ArrayList<DepartamentoListResponse>();
 
 			for (DepartamentoEntity d : listaDepartamentoEntity) {
-				DepartamentoResponseDto departamentoDto = new DepartamentoResponseDto();
+				DepartamentoListResponse departamentoDto = new DepartamentoListResponse();
 				departamentoDto.setIdDepartamento(d.getIdDepartamento());
 				departamentoDto.setNmDepartamento(d.getNmDepartamento());
 
@@ -64,10 +64,10 @@ public class DepartamentoService {
 		}
 
 		List<DepartamentoEntity> listaDepartamentoEntity = repo.findByNmDepartamentoContainingIgnoreCase(pesquisa);
-		List<DepartamentoResponseDto> listaDepartamentoDto = new ArrayList<DepartamentoResponseDto>();
+		List<DepartamentoListResponse> listaDepartamentoDto = new ArrayList<DepartamentoListResponse>();
 
 		for (DepartamentoEntity d : listaDepartamentoEntity) {
-			DepartamentoResponseDto departamentoDto = new DepartamentoResponseDto();
+			DepartamentoListResponse departamentoDto = new DepartamentoListResponse();
 			departamentoDto.setIdDepartamento(d.getIdDepartamento());
 			departamentoDto.setNmDepartamento(d.getNmDepartamento());
 
@@ -79,12 +79,12 @@ public class DepartamentoService {
 	}
 
 	@PreAuthorize("hasRole('GERENTE')")
-	public DepartamentoResponseDto obterDepartamentoPorId(Long id) {
+	public DepartamentoListResponse obterDepartamentoPorId(Long id) {
 
 		DepartamentoEntity departamentoEntity = repo.findById(id)
 				.orElseThrow(() -> new DepartamentoNaoEncontradoException("Departamento não encontrado"));
 
-		DepartamentoResponseDto departamentoDto = new DepartamentoResponseDto();
+		DepartamentoListResponse departamentoDto = new DepartamentoListResponse();
 		departamentoDto.setIdDepartamento(departamentoEntity.getIdDepartamento());
 		departamentoDto.setNmDepartamento(departamentoEntity.getNmDepartamento());
 

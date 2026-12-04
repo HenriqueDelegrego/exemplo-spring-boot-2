@@ -11,7 +11,7 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class DepartamentoResponseDto {
+public class DepartamentoListResponse {
 
 	private Long idDepartamento;
 

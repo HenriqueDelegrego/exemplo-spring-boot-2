@@ -3,7 +3,7 @@ package com.delegrego.exemplo_spring_boot_2.dto.funcionario.response;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import com.delegrego.exemplo_spring_boot_2.dto.departamento.response.DepartamentoResponseDto;
+import com.delegrego.exemplo_spring_boot_2.dto.departamento.response.DepartamentoListResponse;
 import com.delegrego.exemplo_spring_boot_2.dto.endereco.response.EnderecoResponseDto;
 import com.delegrego.exemplo_spring_boot_2.security.FuncionarioRole;
 
@@ -38,7 +38,7 @@ public class FuncionarioResponseDto {
 
 	private EnderecoResponseDto endereco;
 
-	private DepartamentoResponseDto departamento;
+	private DepartamentoListResponse departamento;
 
 	private String criadoPor;
 
