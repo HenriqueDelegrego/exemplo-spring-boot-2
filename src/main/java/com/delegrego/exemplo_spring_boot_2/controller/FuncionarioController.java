@@ -26,17 +26,25 @@ import com.delegrego.exemplo_spring_boot_2.security.FuncionarioAutenticadoRespon
 import com.delegrego.exemplo_spring_boot_2.service.FuncionarioService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/funcionarios")
 @CrossOrigin
-// @RequiredArgsConstructor -> Pode ser utilizado em vez do construtor
+@RequiredArgsConstructor
 public class FuncionarioController {
 
 	private final FuncionarioService servico;
 
-	public FuncionarioController(FuncionarioService servico) {
-		this.servico = servico;
+	@GetMapping
+	public ResponseEntity<List<FuncionarioListResponse>> listarFuncionarios(
+			@RequestParam(required = false) String pesquisa, @RequestParam(required = false) Long idDepartamento) {
+		return ResponseEntity.status(HttpStatus.OK).body(servico.listarFuncionarios(pesquisa, idDepartamento));
+	}
+
+	@GetMapping("/{id}")
+	public ResponseEntity<FuncionarioResponseDto> obterFuncionarioPorId(@PathVariable Long id) {
+		return ResponseEntity.status(HttpStatus.OK).body(servico.obterFuncionarioPorId(id));
 	}
 
 	@GetMapping("/me")
@@ -49,25 +57,6 @@ public class FuncionarioController {
 	public ResponseEntity<FuncionarioEntity> cadastrarFuncionario(
 			@Valid @RequestBody FuncionarioCriarDto funcionarioDto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(servico.cadastrarFuncionario(funcionarioDto));
-	}
-
-	/**
-	 * Lista os funcionários cadastrados, permitindo filtrar os resultados por meio
-	 * de um termo de pesquisa.
-	 *
-	 * @param pesquisa termo utilizado para filtrar os funcionários; opcional
-	 * @return resposta HTTP com a lista de {@link FuncionarioResponseDto} e status
-	 *         {@link HttpStatus#OK}
-	 */
-	@GetMapping
-	public ResponseEntity<List<FuncionarioListResponse>> listarFuncionarios(
-			@RequestParam(required = false) String pesquisa) {
-		return ResponseEntity.status(HttpStatus.OK).body(servico.listarFuncionarios(pesquisa));
-	}
-
-	@GetMapping("/{id}")
-	public ResponseEntity<FuncionarioResponseDto> obterFuncionarioPorId(@PathVariable Long id) {
-		return ResponseEntity.status(HttpStatus.OK).body(servico.obterFuncionarioPorId(id));
 	}
 
 	@PutMapping("/{id}")

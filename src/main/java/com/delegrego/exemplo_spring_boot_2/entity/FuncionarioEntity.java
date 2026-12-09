@@ -33,18 +33,12 @@ import lombok.ToString;
 public class FuncionarioEntity {
 
 	@Id
-
-	// Define que o valor do campo será gerado automaticamente pelo banco
-	// (AUTO_INCREMENT)
-	// IDENTITY é o tipo utilizado pelo MySQL
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idFuncionario;
 
 	@Column(name = "nome", length = 100, nullable = false)
 	private String nome;
 
-	// Restringe o atributo para não ser nulo, ser único
-	// E ter limite de 11 caracteres
 	@Column(name = "cpf", length = 11, nullable = false, unique = true)
 	private String cpf;
 
@@ -67,15 +61,11 @@ public class FuncionarioEntity {
 	@Column(nullable = false)
 	private FuncionarioRole role;
 
-	// Indica que o campo abaixo é um objeto incorporado
 	@Embedded
 	private EnderecoEntity endereco;
 
-	// Indica relacionamento muitos-para-um com Departamento
 	@ManyToOne
-	// Mapeia a chave estrangeira para departamento
-	// name é o nome da coluna na tabela funcionario
-	// referencedColumnName é o nome da coluna na tabela departamento
+
 	@JoinColumn(name = "id_departamento", referencedColumnName = "id_departamento", nullable = false)
 	private DepartamentoEntity departamento;
 
