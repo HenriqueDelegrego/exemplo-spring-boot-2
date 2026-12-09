@@ -3,7 +3,6 @@ package com.delegrego.exemplo_spring_boot_2.service;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -25,93 +24,37 @@ import com.delegrego.exemplo_spring_boot_2.exceptions.UsuarioAutenticadoNaoEncon
 import com.delegrego.exemplo_spring_boot_2.repo.DepartamentoRepository;
 import com.delegrego.exemplo_spring_boot_2.repo.FuncionarioRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
-//@RequiredArgsConstructor -> Pode ser utilizado em vez do construtor
+@RequiredArgsConstructor
 public class FuncionarioService {
 
-	// Maneira correta de acoplar camada de repositório
 	private final FuncionarioRepository repo;
 
 	private final DepartamentoRepository departamentoRepo;
 
-	// A anotação de @Autowired é opcional
-	// O Spring já faz a injeção automaticamente se:
-	// A classe é um bean (@Service, por exemplo)
-	// E a classe tem somente 1 construtor
-	@Autowired
-	public FuncionarioService(FuncionarioRepository repo, DepartamentoRepository departamentoRepo) {
-		this.repo = repo;
-		this.departamentoRepo = departamentoRepo;
-	}
-
-	@PreAuthorize("hasRole('GERENTE')")
-	public FuncionarioEntity cadastrarFuncionario(FuncionarioCriarDto funcionarioDto) {
-
-		if (repo.existsByEmail(funcionarioDto.getEmail())) {
-			throw new EmailDuplicadoException("Usuário com esse email já existe");
-		}
-
-		if (repo.existsByCpf(funcionarioDto.getCpf())) {
-			throw new CpfDuplicadoException("Usuário com esse CPF já existe");
-		}
-
-		FuncionarioEntity funcionarioEntity = new FuncionarioEntity();
-
-		DepartamentoEntity departamentoEntity = departamentoRepo.findById(funcionarioDto.getIdDepartamento())
-				.orElseThrow(() -> new DepartamentoNaoEncontradoException("Departamento não encontrado"));
-
-		FuncionarioEntity criadoPor = obterUsuarioAutenticado();
-
-		funcionarioEntity.setNome(funcionarioDto.getNome());
-		funcionarioEntity.setCpf(funcionarioDto.getCpf());
-		funcionarioEntity.setEmail(funcionarioDto.getEmail());
-		funcionarioEntity.setSenha(funcionarioDto.getSenha());
-		funcionarioEntity.setDataNascimento(funcionarioDto.getDataNascimento());
-		funcionarioEntity.setSalario(funcionarioDto.getSalario());
-		funcionarioEntity.setUrlImagem(funcionarioDto.getUrlImagem());
-		funcionarioEntity.setRole(funcionarioDto.getRole());
-
-		funcionarioEntity.setEndereco(new EnderecoEntity());
-
-		funcionarioEntity.getEndereco().setEstado(funcionarioDto.getEndereco().getEstado());
-		funcionarioEntity.getEndereco().setCidade(funcionarioDto.getEndereco().getCidade());
-		funcionarioEntity.getEndereco().setBairro(funcionarioDto.getEndereco().getBairro());
-		funcionarioEntity.getEndereco().setLogradouro(funcionarioDto.getEndereco().getLogradouro());
-		funcionarioEntity.getEndereco().setNumero(funcionarioDto.getEndereco().getNumero());
-		funcionarioEntity.getEndereco().setCep(funcionarioDto.getEndereco().getCep());
-		funcionarioEntity.setDepartamento(departamentoEntity);
-		funcionarioEntity.setCriadoPor(criadoPor);
-
-		return repo.save(funcionarioEntity);
-	}
-
 	@PreAuthorize("hasAnyRole('FUNCIONARIO', 'GERENTE')")
-	public List<FuncionarioListResponse> listarFuncionarios(String pesquisa) {
+	public List<FuncionarioListResponse> listarFuncionarios(String pesquisa, Long idDepartamento) {
 
-		if (pesquisa == null) {
-			List<FuncionarioEntity> listaFuncionarioEntity = repo.findAll();
+		boolean temPesquisa = pesquisa != null && !pesquisa.isBlank();
+		boolean temDepartamento = idDepartamento != null;
 
-			List<FuncionarioListResponse> listaFuncionarioDto = new ArrayList<>();
+		List<FuncionarioEntity> listaFuncionarioEntity;
 
-			for (FuncionarioEntity f : listaFuncionarioEntity) {
+		if (!temPesquisa && !temDepartamento) {
+			listaFuncionarioEntity = repo.findAll();
 
-				FuncionarioListResponse funcionarioDto = new FuncionarioListResponse();
+		} else if (!temPesquisa) {
+			listaFuncionarioEntity = repo.findByDepartamentoIdDepartamento(idDepartamento);
 
-				funcionarioDto.setId(f.getIdFuncionario());
-				funcionarioDto.setNome(f.getNome());
-				funcionarioDto.setEmail(f.getEmail());
-				funcionarioDto.setUrlImagem(f.getUrlImagem());
-				funcionarioDto.setRole(f.getRole().toString());
-				funcionarioDto.setDepartamento(f.getDepartamento().getNmDepartamento());
+		} else if (!temDepartamento) {
+			listaFuncionarioEntity = repo.findByNomeContainingIgnoreCaseOrEmailContainingIgnoreCaseOrCpfContaining(
+					pesquisa, pesquisa, pesquisa);
 
-				listaFuncionarioDto.add(funcionarioDto);
-			}
-
-			return listaFuncionarioDto;
+		} else {
+			listaFuncionarioEntity = repo.pesquisarPorDepartamento(idDepartamento, pesquisa);
 		}
-
-		List<FuncionarioEntity> listaFuncionarioEntity = repo
-				.findByNomeContainingIgnoreCaseOrEmailContainingIgnoreCaseOrCpfContaining(pesquisa, pesquisa, pesquisa);
 
 		List<FuncionarioListResponse> listaFuncionarioDto = new ArrayList<>();
 
@@ -169,6 +112,47 @@ public class FuncionarioService {
 	}
 
 	@PreAuthorize("hasRole('GERENTE')")
+	public FuncionarioEntity cadastrarFuncionario(FuncionarioCriarDto funcionarioDto) {
+
+		if (repo.existsByEmail(funcionarioDto.getEmail())) {
+			throw new EmailDuplicadoException("Usuário com esse email já existe");
+		}
+
+		if (repo.existsByCpf(funcionarioDto.getCpf())) {
+			throw new CpfDuplicadoException("Usuário com esse CPF já existe");
+		}
+
+		FuncionarioEntity funcionarioEntity = new FuncionarioEntity();
+
+		DepartamentoEntity departamentoEntity = departamentoRepo.findById(funcionarioDto.getIdDepartamento())
+				.orElseThrow(() -> new DepartamentoNaoEncontradoException("Departamento não encontrado"));
+
+		FuncionarioEntity criadoPor = obterUsuarioAutenticado();
+
+		funcionarioEntity.setNome(funcionarioDto.getNome());
+		funcionarioEntity.setCpf(funcionarioDto.getCpf());
+		funcionarioEntity.setEmail(funcionarioDto.getEmail());
+		funcionarioEntity.setSenha(funcionarioDto.getSenha());
+		funcionarioEntity.setDataNascimento(funcionarioDto.getDataNascimento());
+		funcionarioEntity.setSalario(funcionarioDto.getSalario());
+		funcionarioEntity.setUrlImagem(funcionarioDto.getUrlImagem());
+		funcionarioEntity.setRole(funcionarioDto.getRole());
+
+		funcionarioEntity.setEndereco(new EnderecoEntity());
+
+		funcionarioEntity.getEndereco().setEstado(funcionarioDto.getEndereco().getEstado());
+		funcionarioEntity.getEndereco().setCidade(funcionarioDto.getEndereco().getCidade());
+		funcionarioEntity.getEndereco().setBairro(funcionarioDto.getEndereco().getBairro());
+		funcionarioEntity.getEndereco().setLogradouro(funcionarioDto.getEndereco().getLogradouro());
+		funcionarioEntity.getEndereco().setNumero(funcionarioDto.getEndereco().getNumero());
+		funcionarioEntity.getEndereco().setCep(funcionarioDto.getEndereco().getCep());
+		funcionarioEntity.setDepartamento(departamentoEntity);
+		funcionarioEntity.setCriadoPor(criadoPor);
+
+		return repo.save(funcionarioEntity);
+	}
+
+	@PreAuthorize("hasRole('GERENTE')")
 	public FuncionarioEntity atualizarFuncionario(Long id, FuncionarioAtualizarDto funcionarioDto) {
 
 		FuncionarioEntity funcionarioEntity = repo.findById(id)
@@ -213,22 +197,11 @@ public class FuncionarioService {
 		repo.deleteById(id);
 	}
 
-	/**
-	 * Obtém o usuário autenticado no contexto de segurança do Spring Security.
-	 * 
-	 * @return A entidade do usuário autenticado.
-	 */
 	private FuncionarioEntity obterUsuarioAutenticado() {
 		return repo.findByEmail(obterEmailUsuarioAutenticado())
 				.orElseThrow(() -> new UsuarioAutenticadoNaoEncontradoException("Usuário não encontrado"));
 	}
 
-	/**
-	 * Obtém o email do usuário autenticado no contexto de segurança do Spring
-	 * Security.
-	 * 
-	 * @return O email do usuário autenticado.
-	 */
 	private String obterEmailUsuarioAutenticado() {
 		return SecurityContextHolder.getContext().getAuthentication().getName();
 	}
